@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Pribadi Profesional Dedy Putra - Front-End Developer & UI/UX Designer. Menampilkan desain web elegan, aplikasi modern, dan antarmuka pengguna mutakhir.">
+    <meta name="keywords" content="Portofolio, Front-End Developer, UI/UX Designer, Desain Web, JavaScript, Desain Web Responsif">
+    <meta name="author" content="Dedy Putra">
+    <title>Dedy Putra | Front-End Developer & UI/UX Designer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animation.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scrollBar"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Memuat Pengalaman</div>
+        </div>
+    </div>
+
+    <!-- Canvas Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="main-header" id="navbar">
+        <nav class="nav-container">
+            <a href="#home" class="logo">
+                <span>Dedy Putra</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Beranda</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#skills" class="nav-link">Keahlian</a></li>
+                <li><a href="#portfolio" class="nav-link">Portofolio</a></li>
+                <li><a href="#timeline" class="nav-link">Pendidikan</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <!-- Theme Toggle Button -->
+                <button class="theme-toggle" id="themeToggleBtn" aria-label="Ubah tema terang/gelap">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger" id="hamburgerBtn" aria-label="Buka menu navigasi">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Home Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-info animate-on-scroll fade-in">
+                    <span class="hero-badge">Selamat datang di halaman saya</span>
+                    <h1 class="hero-title">
+                        Halo, Saya <span class="highlight-text">Dedy Putra</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        Saya adalah seorang <span class="typing-text" id="typingElement"></span><span class="cursor">|</span>
+                    </h2>
+                    <p class="hero-description">
+                        Seorang Front-End Engineer & UI/UX Designer yang berspesialisasi dalam membangun aplikasi web piksel-sempurna, premium dengan antarmuka elegan dan mikro-interaksi.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-outline">
+                            <span>Hubungi Saya</span>
+                            <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </a>
+                        <a href="#portfolio" class="btn btn-glass">
+                            <span>Lihat Portofolio</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-media animate-on-scroll fade-in">
+                    <div class="profile-frame">
+                        <div class="profile-glow"></div>
+                        <img src="assets/images/profile_home.jpg" alt="Foto Profil Dedy Putra" class="profile-img" id="profileImage" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="about-section section">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll fade-in">
+                    <span class="subtitle">Kenali Saya</span>
+                    <h2 class="section-title">Tentang Saya</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-media animate-on-scroll fade-in">
+                        <div class="about-card-wrap">
+                            <div class="about-card-glow"></div>
+                            <div class="about-card-content">
+                                <img src="assets/images/profile_about.jpg" alt="Dedy Putra Foto" class="about-img" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-info animate-on-scroll fade-in">
+                        <h3>Halo! Saya Dedy Putra</h3>
+                        <p class="about-intro">
+                            Mahasiswa Teknik Informatika di Universitas Pendidikan Ganesha dan sekarang saya fokus di bidang Front-End Developer dan UI/UX Designer yang berdedikasi di Bali. Saya membangun jembatan digital antara sistem yang kompleks dan pengguna biasa, berfokus pada kesempurnaan piksel, animasi interaktif, dan arsitektur responsif.
+                        </p>
+                        <p class="about-career">
+                            <strong>Tujuan Karier Saya :</strong> Mendorong keunggulan produk melalui sistem desain yang elegan, konsep rekayasa tingkat lanjut, dan pengalaman antarmuka tercanggih yang memenuhi kebutuhan pengguna sekaligus meningkatkan tingkat konversi.
+                        </p>
+                        
+                        <div class="biodata-list">
+                            <div class="biodata-item"><strong>Tempat, Tanggal Lahir :</strong> Padangbulia, 22 Desember 2004</div>
+                            <div class="biodata-item"><strong>Email :</strong> dedyp4078@gmail.com</div>
+                            <div class="biodata-item"><strong>Telepon :</strong> +62 819-3706-9136</div>
+                            <div class="biodata-item"><strong>Status Kerja :</strong> Penuh Waktu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Skills Section -->
+        <section id="skills" class="skills-section section">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll fade-in">
+                    <span class="subtitle">Kemampuan Saya</span>
+                    <h2 class="section-title">Keahlian Saya</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Category: Frontend (Progress Bar) -->
+                    <div class="skill-category-card animate-on-scroll fade-in">
+                        <div class="category-header">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            <h3>Pengembangan Front-End</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-bar-wrapper">
+                                <div class="skill-label-wrap">
+                                    <span class="skill-name">HTML5 / CSS3 / SCSS</span>
+                                    <span class="skill-percentage">95%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 0%;" data-progress="95%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-wrapper">
+                                <div class="skill-label-wrap">
+                                    <span class="skill-name">JavaScript / TypeScript</span>
+                                    <span class="skill-percentage">90%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 0%;" data-progress="90%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-wrapper">
+                                <div class="skill-label-wrap">
+                                    <span class="skill-name">Responsive UI / Web Design</span>
+                                    <span class="skill-percentage">92%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 0%;" data-progress="92%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Backend (Circular Progress) -->
+                    <div class="skill-category-card animate-on-scroll fade-in">
+                        <div class="category-header">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                            <h3>Pengembangan Backend</h3>
+                        </div>
+                        <div class="circular-skills">
+                            <div class="circle-skill-item">
+                                <div class="circle-outer">
+                                    <svg class="circle-svg" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
+                                        <circle cx="50" cy="50" r="40" class="circle-progress" stroke-dashoffset="251.2" data-progress="85"></circle>
+                                    </svg>
+                                    <div class="circle-val">85%</div>
+                                </div>
+                                <span class="circle-label">Node.js</span>
+                            </div>
+                            <div class="circle-skill-item">
+                                <div class="circle-outer">
+                                    <svg class="circle-svg" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
+                                        <circle cx="50" cy="50" r="40" class="circle-progress" stroke-dashoffset="251.2" data-progress="78"></circle>
+                                    </svg>
+                                    <div class="circle-val">78%</div>
+                                </div>
+                                <span class="circle-label">Express</span>
+                            </div>
+                            <div class="circle-skill-item">
+                                <div class="circle-outer">
+                                    <svg class="circle-svg" viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="40" class="circle-bg"></circle>
+                                        <circle cx="50" cy="50" r="40" class="circle-progress" stroke-dashoffset="251.2" data-progress="75"></circle>
+                                    </svg>
+                                    <div class="circle-val">75%</div>
+                                </div>
+                                <span class="circle-label">PHP / REST API</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Database (Progress Bar) -->
+                    <div class="skill-category-card animate-on-scroll fade-in">
+                        <div class="category-header">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+                            <h3>Basis Data</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-bar-wrapper">
+                                <div class="skill-label-wrap">
+                                    <span class="skill-name">MySQL / PostgreSQL</span>
+                                    <span class="skill-percentage">80%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 0%;" data-progress="80%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-wrapper">
+                                <div class="skill-label-wrap">
+                                    <span class="skill-name">MongoDB</span>
+                                    <span class="skill-percentage">75%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 0%;" data-progress="75%"></div>
+                                </div>
+                            </div>
+                            <div class="skill-bar-wrapper">
+                                <div class="skill-label-wrap">
+                                    <span class="skill-name">Redis / Caching</span>
+                                    <span class="skill-percentage">70%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-bar" style="width: 0%;" data-progress="70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Tools (Icon Grid) -->
+                    <div class="skill-category-card animate-on-scroll fade-in">
+                        <div class="category-header">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            <h3>Alat Kerja</h3>
+                        </div>
+                        <div class="tools-grid">
+                            <div class="tool-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                <span>Git & GitHub</span>
+                            </div>
+                            <div class="tool-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                                <span>npm / Webpack</span>
+                            </div>
+                            <div class="tool-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                                <span>VS Code</span>
+                            </div>
+                            <div class="tool-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                <span>Docker</span>
+                            </div>
+                            <div class="tool-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                                <span>Figma</span>
+                            </div>
+                            <div class="tool-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.49-11.05 1-11.6 8.56"></path></svg>
+                                <span>DevTools</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Portfolio Section -->
+        <section id="portfolio" class="portfolio-section section">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll fade-in">
+                    <span class="subtitle">Karya Website Saya</span>
+                    <h2 class="section-title">Portofolio</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div class="portfolio-grid" id="portfolioGrid">
+                    <!-- Project 1 -->
+                    <div class="portfolio-item animate-on-scroll fade-in" data-category="website, ui design">
+                        <div class="portfolio-card">
+                            <div class="portfolio-image-wrap">
+                                <img src="assets/images/project_network_monitor.png" alt="Monitor Jaringan Waktu Nyata" class="portfolio-img" loading="lazy">
+                                <div class="portfolio-overlay">
+                                    <div class="overlay-actions">
+                                        <button class="btn-detail" data-project="1">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-info">
+                                <span class="project-year">2025</span>
+                                <h3 class="project-title">Monitor Jaringan Waktu Nyata</h3>
+                                <p class="project-desc">Sistem dasbor pemantauan koneksi internet waktu nyata yang melacak latensi ping, uptime, dan rata-rata kecepatan koneksi secara langsung.</p>
+                                <div class="project-tech">
+                                    <span>HTML5</span>
+                                    <span>SCSS</span>
+                                    <span>JS (ES6)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="portfolio-item animate-on-scroll fade-in" data-category="website, ui design">
+                        <div class="portfolio-card">
+                            <div class="portfolio-image-wrap">
+                                <img src="assets/images/project_itemku.png" alt="Marketplace Game Itemku" class="portfolio-img" loading="lazy">
+                                <div class="portfolio-overlay">
+                                    <div class="overlay-actions">
+                                        <button class="btn-detail" data-project="2">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-info">
+                                <span class="project-year">2026</span>
+                                <h3 class="project-title">Marketplace Game Itemku</h3>
+                                <p class="project-desc">Desain ulang antarmuka beranda marketplace game terbesar di Indonesia, mengoptimalkan tata letak grid produk dan navigasi kategori belanja.</p>
+                                <div class="project-tech">
+                                    <span>Laravel/PHP</span>
+                                    <span>Tailwind CSS</span>
+                                    <span>JS</span>
+                                    <span>HTML5</span>
+                                    <span>UI/UX Design</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 - SADESA (Admin + Login digabung) -->
+                    <div class="portfolio-item animate-on-scroll fade-in" data-category="website, ui design">
+                        <div class="portfolio-card">
+                            <div class="portfolio-image-wrap">
+                                <img src="assets/images/project_sadesa_admin.png" alt="Sistem SADESA" class="portfolio-img" loading="lazy">
+                                <div class="portfolio-overlay">
+                                    <div class="overlay-actions">
+                                        <button class="btn-detail" data-project="3">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-info">
+                                <span class="project-year">2026</span>
+                                <h3 class="project-title">Sistem Administrasi Desa</h3>
+                                <p class="project-desc">Aplikasi web administrasi desa pintar mencakup portal admin data kependudukan dan gerbang login glassmorphism multi-peran pengguna.</p>
+                                <div class="project-tech">
+                                    <span>Laravel/PHP</span>
+                                    <span>Bootstrap</span>
+                                    <span>Database</span>
+                                    <span>UI/UX Design</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="portfolio-item animate-on-scroll fade-in" data-category="website">
+                        <div class="portfolio-card">
+                            <div class="portfolio-image-wrap">
+                                <img src="assets/images/project_spk_led.png" alt="SPK SAW Pemilihan Lampu LED" class="portfolio-img" loading="lazy">
+                                <div class="portfolio-overlay">
+                                    <div class="overlay-actions">
+                                        <button class="btn-detail" data-project="4">Lihat Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-info">
+                                <span class="project-year">2026</span>
+                                <h3 class="project-title">SPK SAW Pemilihan Lampu LED</h3>
+                                <p class="project-desc">Aplikasi sistem pendukung keputusan menggunakan metode Simple Additive Weighting (SAW) untuk menentukan pemilihan lampu LED terbaik berdasarkan kriteria terstruktur.</p>
+                                <div class="project-tech">
+                                    <span>HTML5</span>
+                                    <span>CSS</span>
+                                    <span>Vanilla JS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 & 6. Timeline Section (Only Education & Training remains) -->
+        <section id="timeline" class="timeline-section section">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll fade-in">
+                    <span class="subtitle">Perjalanan Saya</span>
+                    <h2 class="section-title">Pendidikan & Pelatihan</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="timeline-container single-column">
+                    <!-- Education Column (Full Width Center) -->
+                    <div class="timeline-column animate-on-scroll fade-in">
+                        <div class="timeline-wrapper">
+                            <!-- Card 1 -->
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <span class="timeline-year">2020 - 2023</span>
+                                    <h4 class="timeline-title">Teknik Komputer dan Jaringan</h4>
+                                    <h5 class="timeline-subtitle">SMK Negeri 3 Singaraja</h5>
+                                </div>
+                                <p class="timeline-desc">Menempuh pendidikan pada program keahlian Teknik Komputer dan Jaringan dengan mempelajari dasar-dasar jaringan komputer, administrasi server, instalasi dan konfigurasi perangkat jaringan, sistem operasi, serta perakitan dan pemeliharaan komputer.</p>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <span class="timeline-year">2021</span>
+                                    <h4 class="timeline-title">Praktik Kerja Lapangan (PT Telkom Indonesia Witel Singaraja)</h4>
+                                    <h5 class="timeline-subtitle">Telkom Indonesia</h5>
+                                </div>
+                                <p class="timeline-desc">Melaksanakan Praktik Kerja Lapangan (PKL) sebagai bagian dari tim teknis yang bertugas membantu instalasi, konfigurasi, pemeliharaan, dan troubleshooting jaringan serta layanan internet. Pengalaman ini meningkatkan pemahaman mengenai implementasi infrastruktur jaringan dan layanan telekomunikasi di lingkungan industri.</p>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <span class="timeline-year">2022</span>
+                                    <h4 class="timeline-title">MikroTik Certified Network Associate (MTCNA)</h4>
+                                    <h5 class="timeline-subtitle">MikroTik</h5>
+                                </div>
+                                <p class="timeline-desc">Memperoleh sertifikasi MikroTik Certified Network Associate (MTCNA) yang membuktikan kompetensi dalam konfigurasi RouterOS, manajemen jaringan, routing, firewall, NAT, wireless, serta dasar-dasar keamanan jaringan menggunakan perangkat MikroTik.</p>
+                            </div>
+
+                            <!-- Card 4 -->
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <span class="timeline-year">2023</span>
+                                    <h4 class="timeline-title">Sertifikat Uji Kompetensi (BNSP)</h4>
+                                    <h5 class="timeline-subtitle">Teknik Komputer dan Jaringan</h5>
+                                </div>
+                                <p class="timeline-desc">Berhasil lulus Uji Kompetensi Keahlian (UKK) dan memperoleh sertifikat kompetensi yang mengakui kemampuan dalam instalasi, konfigurasi, administrasi, pemeliharaan, serta troubleshooting jaringan komputer sesuai dengan standar kompetensi nasional.</p>
+                            </div>
+                            
+                            <!-- Card 5 -->
+                            <div class="timeline-card">
+                                <div class="timeline-header">
+                                    <span class="timeline-year">2024 - Now</span>
+                                    <h4 class="timeline-title">S1 Pendidikan Teknik Informatika</h4>
+                                    <h5 class="timeline-subtitle">Universitas Pendidikan Ganesha</h5>
+                                </div>
+                                <p class="timeline-desc">Sedang menempuh pendidikan Sarjana Pendidikan Teknik Informatika dengan fokus pada pengembangan perangkat lunak, pemrograman web, jaringan komputer, kecerdasan buatan, pengolahan citra digital, UI/UX, serta teknologi pendidikan. Aktif mengembangkan berbagai proyek berbasis web dan teknologi informasi.</p>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Contact Section -->
+        <section id="contact" class="contact-section section">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll fade-in">
+                    <span class="subtitle">Hubungi Saya</span>
+                    <h2 class="section-title">Kontak</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Cards / Info -->
+                    <div class="contact-info-column animate-on-scroll fade-in">
+                        <div class="contact-card-info">
+                            <div class="contact-info-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <div class="contact-info-text">
+                                <h4>Kirim Email</h4>
+                                <a href="mailto:dedyp@example.com">dedyp4078@gmail.com</a>
+                                <p>Tersedia untuk peran konsultasi atau pengerjaan penuh waktu</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card-info">
+                            <div class="contact-info-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                            </div>
+                            <div class="contact-info-text">
+                                <h4>Pesan WhatsApp</h4>
+                                <a href="https://wa.me/6281937069136" target="_blank" rel="noopener noreferrer">+62 819-3706-9136</a>
+                                <p>Tanggapan obrolan cepat dalam waktu 24 jam kerja</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-card-info">
+                            <div class="contact-info-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </div>
+                            <div class="contact-info-text">
+                                <h4>Lokasi Saya</h4>
+                                <span>Singaraja, Bali, Indonesia</span>
+                                <p>Terbuka untuk keterlibatan agensi lokal</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-column animate-on-scroll fade-in">
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="formName">Nama Pengirim</label>
+                                <input type="text" id="formName" name="name" class="form-control" placeholder="Nama Anda">
+                                <span class="error-msg" id="nameError">Nama pengirim wajib diisi (minimal 3 karakter).</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="formPhone">Nomor Telepon Pengirim</label>
+                                <input type="tel" id="formPhone" name="phone" class="form-control" placeholder="08xxxxxxxxxx">
+                                <span class="error-msg" id="phoneError">Nomor telepon wajib diisi (minimal 10 karakter angka).</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="formSubject">Subjek</label>
+                                <input type="text" id="formSubject" name="subject" class="form-control" placeholder="Penawaran Kerja Sama">
+                                <span class="error-msg" id="subjectError">Subjek wajib diisi (minimal 4 karakter).</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="formMessage">Pesan</label>
+                                <textarea id="formMessage" name="message" rows="5" class="form-control" placeholder="Tulis pesan Anda di sini..."></textarea>
+                                <span class="error-msg" id="messageError">Pesan tidak boleh kosong (minimal 15 karakter).</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <span>Kirim Pesan</span>
+                                <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+
+                            <!-- Success / Error Status Banners -->
+                            <div class="form-status form-status-success" id="formStatusSuccess" style="display:none;">
+                                <div class="status-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <div class="status-body">
+                                    <strong>Pesan Terkirim! 🎉</strong>
+                                    <div class="status-preview" id="statusPreview"></div>
+                                </div>
+                            </div>
+                            <div class="form-status status-error" id="formStatusError">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="red" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                Silakan perbaiki kesalahan di atas sebelum mengirim pesan.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 11. Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span>Dedy Putra</span>
+                </a>
+                <p class="footer-tagline">Membangun antarmuka interaktif canggih dengan tata letak piksel yang sempurna.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Pintasan</h4>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#skills">Keahlian</a></li>
+                    <li><a href="#portfolio">Portofolio</a></li>
+                    <li><a href="#timeline">Pendidikan</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dedy Putra.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </button>
+
+    <!-- Project Details Modal Popup -->
+    <div class="project-modal" id="projectModal">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-card">
+            <button class="modal-close" id="modalCloseBtn" aria-label="Tutup modal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-body">
+                <div class="modal-media">
+                    <div class="modal-img-slider" id="modalImgSlider">
+                        <img src="" alt="Project mockup" id="modalImg" class="modal-slide active">
+                        <img src="" alt="Project mockup 2" id="modalImg2" class="modal-slide">
+                    </div>
+                    <div class="modal-img-dots" id="modalImgDots"></div>
+                </div>
+                <div class="modal-info">
+                    <div class="modal-header-info">
+                        <span class="modal-project-year" id="modalYear">2026</span>
+                        <h3 class="modal-project-title" id="modalTitle">Judul Proyek</h3>
+                        <div class="modal-project-tags" id="modalTags"></div>
+                    </div>
+                    <div class="modal-project-desc" id="modalDesc">
+                        Deskripsi proyek...
+                    </div>
+                    <div class="modal-details-list">
+                        <div class="detail-item">
+                            <strong>Peran:</strong> <span id="modalRole">Lead Front-End Architect</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Durasi:</strong> <span id="modalDuration">3 Bulan</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Klien:</strong> <span id="modalClient">Tech Global</span>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <a href="#" class="btn btn-primary" id="modalDemoLink" target="_blank">
+                            <span>Demo Live</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                        <a href="#" class="btn btn-outline" id="modalGithubLink" target="_blank">
+                            <span>Kode Sumber</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts (Modular Loading) -->
+    <script src="js/theme.js"></script>
+    <script src="js/typing.js"></script>
+    <script src="js/portfolio.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
